@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.egg-info/
+.ipynb_checkpoints/
+.DS_Store
+
+# Datos: la base original pesa ~300 MB y se descarga con el README.
+data/raw/
+data/processed/*.parquet
+reports/
