@@ -16,6 +16,7 @@ de variables y limitaciones en [docs/datos.md](docs/datos.md).
 
 ## Estado
 
+- [x] Notebooks de entorno, exploración, características y experimento
 - [x] Piloto de viabilidad: `notebooks/01_piloto_viabilidad.ipynb`
 - [ ] Entrega 1: análisis exploratorio completo
 - [ ] Entrega 2: experimento comparativo y aplicación web
@@ -40,11 +41,30 @@ Requiere Python 3.11 o superior.
     jupyter nbconvert --to notebook --execute --inplace \
       notebooks/01_piloto_viabilidad.ipynb
 
+    # Ejecutar la secuencia de notebooks adaptados
+    for notebook in notebooks/00_verificacion_entorno.ipynb \
+      notebooks/01_exploracion_datos.ipynb \
+      notebooks/02_construccion_features.ipynb \
+      notebooks/03_experimento_clustering.ipynb \
+      notebooks/04_interpretacion_y_seleccion.ipynb
+    do
+      jupyter nbconvert --to notebook --execute --inplace "$notebook"
+    done
+
 ## Estructura
 
     docs/                diccionario de datos y decisiones
     data/raw/            base original de Lichess (sin modificar, ignorada)
     data/processed/      muestra, variables y resumen de la población
-    notebooks/           análisis y experimentos
+    notebooks/           análisis, experimentos y selección del modelo
     scripts/             preparación de datos
     src/tacticoach/      extracción de variables desde FEN + jugadas
+
+## Notebooks
+
+- 00_verificacion_entorno.ipynb: entorno, rutas y reproducibilidad.
+- 01_exploracion_datos.ipynb: procedencia, calidad, filtros y sesgos.
+- 02_construccion_features.ipynb: validación y preparación de variables.
+- 03_experimento_clustering.ipynb: comparación de k, matrices y algoritmos.
+- 04_interpretacion_y_seleccion.ipynb: perfiles, casos concretos y decisión.
+- 01_piloto_viabilidad.ipynb: piloto original de viabilidad.
