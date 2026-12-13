@@ -46,9 +46,11 @@ def balance(board: chess.Board, color: chess.Color) -> int:
     return material(board, color) - material(board, not color)
 
 
-def puzzle_features(fen: str, moves: str) -> dict[str, float]:
+def puzzle_features(fen: str, moves: str) -> dict[str, float | str]:
     board = chess.Board(fen)
     uci_moves = moves.split()
+    if not board.is_valid() or len(uci_moves) < 2 or len(uci_moves) % 2:
+        raise ValueError(f"Posición o línea incompleta: {fen}")
     board.push_uci(uci_moves[0])
     player = board.turn
 
@@ -66,7 +68,9 @@ def puzzle_features(fen: str, moves: str) -> dict[str, float]:
     player_moves = checks = captures = promotions = 0
     min_balance = start_balance
     for ply, uci in enumerate(uci_moves[1:]):
-        move = chess.Move.from_uci(uci)
+        move = board.parse_uci(uci)
+        if not move:
+            raise ValueError("Movimiento nulo")
         if ply % 2 == 0:
             player_moves += 1
             checks += board.gives_check(move)

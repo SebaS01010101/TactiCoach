@@ -7,4 +7,8 @@ __pycache__/
 # Datos: la base original pesa ~300 MB y se descarga con el README.
 data/raw/
 data/processed/*.parquet
-reports/
+.cache/
+.env
+node_modules/
+dist/
+*.log
