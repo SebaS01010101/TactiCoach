@@ -1,0 +1,35 @@
+{
+  "key": {
+    "source": "https://database.lichess.org/lichess_db_puzzle.csv.zst",
+    "sha256": "76335bfa7d7c4a7f93c1366d81549e53951ebb79dd43d34904cab8f22d962f8d",
+    "params": {
+      "sample_size": 50000,
+      "seed": 42,
+      "min_plays": 1000,
+      "max_rating_deviation": 90,
+      "min_popularity": 80
+    },
+    "pipeline": "bd2867bc06e3fc8397a6cbf9e3c9bc638c652bab77f6f9f015311fdb6d2c8696",
+    "features": "af29afd5f14c3ede5deaff056f7a726c6ba984c799d8b302960a31345527e62a"
+  },
+  "downloaded": "2026-10-18",
+  "files": {
+    "features.parquet": "b875a1bd21e8008a99443de313d47e9c03ad897e6dfc4dd960804ee2f645803e",
+    "puzzles_sample.parquet": "89a0246ee6febe3314faacc0e1ddf78ea7f190c2832919aff65e8063834485d5",
+    "population_summary.json": "d6ac6a54eaa3ec2325ac82146b140389d54ecc8b6de7e2cec3533a220a296101"
+  },
+  "missing": {
+    "PuzzleId": 0,
+    "FEN": 0,
+    "Moves": 0,
+    "Rating": 0,
+    "RatingDeviation": 0,
+    "Popularity": 0,
+    "NbPlays": 0,
+    "Themes": 0,
+    "GameUrl": 0,
+    "OpeningTags": 4932426
+  },
+  "invalid": 0,
+  "duplicate_ids": 0
+}
